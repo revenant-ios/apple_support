@@ -299,6 +299,9 @@ def _platform_constraint_attrs():
         "_arm64_32_constraint": attr.label(
             default = Label("@platforms//cpu:arm64_32"),
         ),
+        "_armv7_constraint": attr.label(
+            default = Label("@platforms//cpu:armv7"),
+        ),
         "_x86_64_constraint": attr.label(
             default = Label("@platforms//cpu:x86_64"),
         ),
@@ -515,6 +518,7 @@ def _target_arch_from_rule_ctx(
     arm64e_constraint = ctx.attr._arm64e_constraint[platform_common.ConstraintValueInfo]
     arm64_32_constraint = ctx.attr._arm64_32_constraint[platform_common.ConstraintValueInfo]
     x86_64_constraint = ctx.attr._x86_64_constraint[platform_common.ConstraintValueInfo]
+    armv7_constraint = ctx.attr._armv7_constraint[platform_common.ConstraintValueInfo]
 
     pointer_authentication_constraint = (
         ctx.attr._pointer_authentication_constraint[platform_common.ConstraintValueInfo]
@@ -531,6 +535,8 @@ def _target_arch_from_rule_ctx(
         return "arm64_32"
     elif ctx.target_platform_has_constraint(x86_64_constraint):
         return "x86_64"
+    elif ctx.target_platform_has_constraint(armv7_constraint):
+        return "armv7"
     if not fail_on_missing_constraint:
         return None
     fail("ERROR: A valid Apple cpu constraint could not be found from the resolved toolchain.")

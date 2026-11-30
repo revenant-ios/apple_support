@@ -16,6 +16,11 @@ APPLE_PLATFORMS_CONSTRAINTS = {
         "@platforms//cpu:x86_64",
         Label("//constraints:device"),
     ],
+    "ios_armv7": [
+        "@platforms//os:ios",
+        "@platforms//cpu:armv7",
+        Label("//constraints:device"),
+    ],
     "ios_arm64": [
         "@platforms//os:ios",
         "@platforms//cpu:arm64",
@@ -104,6 +109,7 @@ CPU_TO_DEFAULT_PLATFORM_NAME = {
     "darwin_arm64": "macos_arm64",
     "darwin_arm64e": "macos_arm64e",
     "darwin_x86_64": "macos_x86_64",
+    "ios_armv7": "ios_armv7",
     "ios_arm64": "ios_arm64",
     "ios_arm64e": "ios_arm64e",
     "ios_x86_64": "ios_x86_64",
