@@ -224,9 +224,10 @@ def _kwargs_for_apple_platform(
     # Add the environment variables required for DEVELOPER_DIR and SDKROOT last to avoid clients
     # overriding these values.
     merged_env.update(apple_common.apple_host_system_env(xcode_config))
-    merged_env.update(
-        apple_common.target_apple_env(xcode_config, platform),
-    )
+    if xcode_config.xcode_version():
+        merged_env.update(
+            apple_common.target_apple_env(xcode_config, platform),
+        )
 
     merged_execution_requirements = {}
     original_execution_requirements = processed_args.get("execution_requirements")
